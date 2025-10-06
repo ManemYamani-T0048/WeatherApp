@@ -18,7 +18,7 @@ const Dialog=forwardRef(function Dialog({onclose,onsubmit},ref){
       return;
     }
     onsubmit(zip, "IN");
-    onclose(); //after successful submission to close the dialog
+    onclose(); 
 
   }
 

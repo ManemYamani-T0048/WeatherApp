@@ -40,7 +40,7 @@ function App() {
         setCards((prev) => prev.map((c) => (c.id === id ? cardData : c)));
       } else {
         setCards((prev) => [...prev, cardData]);
-        handleclose(); // close only on add
+        handleclose(); 
       }
         } catch (err) {
       console.error(err);
