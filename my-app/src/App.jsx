@@ -16,7 +16,11 @@ function App() {
         alert("limit of 10 cards reached!");
         return;
     }
-    await fetchAndSetCard(zip,country,false);
+    const data=await fetchAndSetCard(zip,country,false);
+    if(data?.error){
+      return data.error;
+    }
+    return null;
   }
   async function handleRefresh(zip, country, id) {
     await fetchAndSetCard(zip, country, true, id);
@@ -25,7 +29,7 @@ function App() {
     try{
       setLoading(true);
       const data=await fetchWeatherData(zip,country);
-    if (!data) return;
+    if (data.error) return {error:data.error} ;
     
       const cardData = {
         id: isRefresh ? id : Date.now(),
@@ -42,9 +46,9 @@ function App() {
         setCards((prev) => [...prev, cardData]);
         handleclose(); 
       }
+      return null;
         } catch (err) {
-      console.error(err);
-      alert("Failed to fetch weather");
+     return {error:err.message};
     }
     finally{
       setLoading(false);

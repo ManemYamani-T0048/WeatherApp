@@ -5,17 +5,19 @@ export async function fetchWeatherData(zip, country) {
     const res = await fetch(
       `https://api.openweathermap.org/data/2.5/weather?zip=${zip},${country}&units=metric&appid=${apiKey}`
     );
+
+    if(!res.ok){
+      const err=await res.json();
+      return {error:err.message||"error fetching weather"};
+    }
     const data = await res.json();
 
     if (data.cod !== 200) {
-      alert(data.message || 'Error fetching weather!');
-      return null;
+      return {error:data.message || 'Error fetching weather!'};
     }
 
     return data;
   } catch (err) {
-    console.error(err);
-    alert('Failed to fetch weather');
-    return null;
+    return {error:'Failed to fetch weather'+err.message};
   }
 }

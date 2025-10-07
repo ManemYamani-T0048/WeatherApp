@@ -12,14 +12,15 @@ const Dialog=forwardRef(function Dialog({onclose,onsubmit},ref){
       return;
     }
     setErrors("");
-    const result = await checkIndianPincode(zip);
-    if (!result.valid) {
-      setErrors(result.reason || "Invalid PIN code");
+    const errorMessage=await onsubmit(zip, "IN");
+    if(errorMessage){
+      setErrors(errorMessage);
       return;
     }
-    onsubmit(zip, "IN");
-    onclose(); 
 
+    onclose(); 
+    setErrors("");
+    setZip("");
   }
 
   return(
@@ -48,24 +49,3 @@ const Dialog=forwardRef(function Dialog({onclose,onsubmit},ref){
   )
 });
 export default Dialog;
-
-async function checkIndianPincode(pincode) {
-  if (!/^[1-9][0-9]{5}$/.test(pincode)) {
-    return { valid: false, reason: "Invalid format" };
-  }
-
-  try {
-    let response = await fetch(`https://api.postalpincode.in/pincode/${pincode}`);
-    let data = await response.json();
-
-    if (data[0].Status === "Success") {
-      return {
-        valid: true,
-      };
-    } else {
-      return { valid: false, reason: "PIN code not found in India" };
-    }
-  } catch (err) {
-    return { valid: false, reason: "API error"+err };
-  }
-}
