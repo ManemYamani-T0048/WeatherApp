@@ -1,14 +1,27 @@
+.weatherGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: center;
+}
+
 .weatherCard {
-  background:transparent;
+  background: transparent;
   border: 2px solid #e2e4ec;
   border-radius: 12px;
   padding: 1rem;
-  width: 220px;
+  width: calc(20% - 1rem); 
+  min-width: 220px; 
+  box-sizing: border-box;
   text-align: center;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
-  flex: 1 1 calc(20% - 1rem); /* 5 per row */
-  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; 
+  height: 100%; 
+  word-wrap: break-word;
+  overflow-wrap: break-word;
 }
 
 .weatherCard:hover {
@@ -16,9 +29,15 @@
   box-shadow: 0 8px 22px rgba(0, 0, 0, 0.2);
 }
 
+.weatherCard h2 {
+  font-size: 1.1rem;
+  margin: 0.3rem 0;
+  word-break: break-word;
+}
+
 .updatedText {
   font-size: 0.85rem;
-  color: #d1c9c9;
+  color: #a9a9a9;
   margin-top: 0.6rem;
 }
 
@@ -36,4 +55,30 @@
 .refreshbutton:hover {
   background: #324fd1;
   transform: scale(1.05);
+}
+
+@media (max-width: 1200px) {
+  .weatherCard {
+    width: calc(25% - 1rem);
+  }
+}
+
+
+@media (max-width: 900px) {
+  .weatherCard {
+    width: calc(33.333% - 1rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .weatherCard {
+    width: calc(50% - 1rem);
+  }
+}
+
+
+@media (max-width: 400px) {
+  .weatherCard {
+    width: 100%;
+  }
 }
